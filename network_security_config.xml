@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  res/xml/network_security_config.xml
+  Proposed transport-security configuration for ReMeal (app.remeal.user).
+  Replaces android:usesCleartextTraffic="true" in AndroidManifest.xml.
+-->
+<network-security-config>
+
+    <!-- Enforce HTTPS/TLS across all domains and trust only system root CAs -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Explicit domain rule for first-party API endpoints -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">remeal.app</domain>
+    </domain-config>
+
+</network-security-config>
