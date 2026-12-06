@@ -12,4 +12,10 @@ The bag arrived stapled shut, so it could not be inspected before the rider left
 <img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 28 AM" src="https://github.com/user-attachments/assets/6a83ce64-be90-480a-9743-6f6a62bde8f8" />
 <img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 28 AM (1)" src="https://github.com/user-attachments/assets/f45c7495-5f34-44f7-9898-0104372e5b49" />
 <img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 29 AM" src="https://github.com/user-attachments/assets/f4dd9e46-9df3-4981-8c9e-203c2d62774a" />
+<img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 29 AM (2)" src="https://github.com/user-attachments/assets/230ccd55-3df6-454a-9904-30d3ec5f77fb" />
+<img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 29 AM (1)" src="https://github.com/user-attachments/assets/ce76cff5-008c-4c4b-b176-66ceece2db4d" />
+<img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 30 AM" src="https://github.com/user-attachments/assets/47e0da76-00c5-4348-9750-5ca4ff7795f9" />
+<img width="540" height="1188" alt="WhatsApp Image 2026-11-24 at 10 38 30 AM (1)" src="https://github.com/user-attachments/assets/4a144224-b195-447d-a09d-921ea66943ff" />
+<img width="1280" height="960" alt="WhatsApp Image 2026-11-24 at 10 38 31 AM" src="https://github.com/user-attachments/assets/34a5745b-c12e-4697-b225-405dce8c175e" />
+<img width="1280" height="960" alt="WhatsApp Image 2026-11-24 at 10 38 31 AM (1)" src="https://github.com/user-attachments/assets/25792e7d-3e53-41a9-9e96-beb1ff9942ea" />
 
