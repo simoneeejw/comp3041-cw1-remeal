@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReMealListing",
+  "type": "object",
+  "required": ["listing_type", "contains", "may_contain", "allergen_free_confirmed", "consume_by", "storage", "substitution_rule"],
+  "properties": {
+    "listing_type": { "enum": ["regular_item", "mystery_bag"] },
+    "contains": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["cereals_with_gluten", "nuts_peanut_soy", "fish_and_shellfish", "milk", "egg"] }
+    },
+    "may_contain": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["cereals_with_gluten", "nuts_peanut_soy", "fish_and_shellfish", "milk", "egg"] }
+    },
+    "allergen_free_confirmed": { "type": "boolean" },
+    "consume_by": { "type": "string", "format": "date" },
+    "storage": { "enum": ["ambient", "chilled", "frozen"] },
+    "substitution_rule": { "enum": ["same_or_fewer_allergens_only", "refund_instead"] }
+  },
+  "if": { "properties": { "contains": { "maxItems": 0 }, "may_contain": { "maxItems": 0 } } },
+  "then": { "properties": { "allergen_free_confirmed": { "const": true } } }
+}
