@@ -29,12 +29,41 @@ knowable even when the exact items are not and the Second one is the "Surprise M
 
 Proposed design
 Listings cannot be published until the allergen fields are complete. The categories mirror those Malaysia's Ministry of Health already requires on food labels, and "may contain" mirrors its cross contamination statements. For mystery bags the vendor should show every allergen the bag could contain. An empty list is only accepted with an explicit "allergen-free" confirmation so a blank field can never mean "unknown". Declared allergens appear on the listing at checkout and on the printed receipt, and substitutions that would add an allergen trigger a refund instead.
+
+
+Ethical justification
+Clause 1.03 asks engineers to approve software only with "a well-founded belief it is safe" and clause 1.04 requires disclosing "potential danger to the user". A required field turns both into a system rule rather than a matter of vendor goodwill. As Section 4.2 shows both Kantian and rule utilitarian reasoning reject the current design; this redesign is the safeguard both theories call for.
+
+Trade-offs and limits
+Vendors may overstarte ticking every allergen to avoid liability which would make the field meaningless. So separating "contains" from "may contain" reduces that but it does not remove this risk. A user side allergen filter like Karma's would require users to share health data which ReMeal's Privacy Policy (section 1D) says it may use to "defend legal claims"; filtering should therefore run on the device only. The design also covers only what vendors know. It cannot guarantee accuracy so the responsibility for correct declarations remains shared between vendor and platform.
+
+
+
+# Issue 1 Redesign: Mandatory Allergen Declaration
+
+## The problem
+
+ReMeal listings have no allergen field, and Terms clause 5.3 states that ReMeal "is not obligated to provide ingredient information or allergen information". Our field audit showed this when we bought a Pastries Mystery Bag from Hogan Bakery, where the listing showed no allergens. When we asked by sending Notes to Seller, the store called us within ten minutes and confirmed it contained nuts, dairy and egg. The package had an expiry date and storage instructions but no allergen label, and the allergens were only mentioned in the phone call, outside the app. The checkout was also set to "Replace with alternative if available", so even a chosen item can be swapped for one with different allergens.
+
+## Answering the business-model objection
+
+Section 4.2 sets out the full response to the objection that surprise contents are part of the business model. Two field findings support it. First, Hogan Bakery knew all three allergens within minutes, so the set of possible allergens is knowable even when the exact items are not. Second, the "Surprise Me Cake" is marketed "as a fun gift", so the person eating it never saw the listing at all.
+
+## Proposed design
+
+Listings cannot be published until the allergen fields are complete. The categories mirror those Malaysia's Ministry of Health already requires on food labels, and "may contain" mirrors its cross-contamination statements. For mystery bags, the vendor must declare every allergen the bag could contain. An empty list is only accepted with an explicit "allergen-free" confirmation, so a blank field can never mean "unknown". Declared allergens appear on the listing, at checkout and on the printed receipt, and substitutions that would add an allergen trigger a refund instead.
+
+*Listing 1: Mandatory allergen fields for ReMeal listings (JSON Schema).*
+
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ReMealListing",
   "type": "object",
-  "required": ["listing_type", "contains", "may_contain", "allergen_free_confirmed", "consume_by", "storage", "substitution_rule"],
+  "required": [
+    "listing_type", "contains", "may_contain", "allergen_free_confirmed",
+    "consume_by", "storage", "substitution_rule"
+  ],
   "properties": {
     "listing_type": { "enum": ["regular_item", "mystery_bag"] },
     "contains": {
@@ -57,8 +86,10 @@ Listings cannot be published until the allergen fields are complete. The categor
 }
 ```
 
-Ethical justification
-Clause 1.03 asks engineers to approve software only with "a well-founded belief it is safe" and clause 1.04 requires disclosing "potential danger to the user". A required field turns both into a system rule rather than a matter of vendor goodwill. As Section 4.2 shows both Kantian and rule utilitarian reasoning reject the current design; this redesign is the safeguard both theories call for.
+## Ethical justification
 
-Trade-offs and limits
-Vendors may overstarte ticking every allergen to avoid liability which would make the field meaningless. So separating "contains" from "may contain" reduces that but it does not remove this risk. A user side allergen filter like Karma's would require users to share health data which ReMeal's Privacy Policy (section 1D) says it may use to "defend legal claims"; filtering should therefore run on the device only. The design also covers only what vendors know. It cannot guarantee accuracy so the responsibility for correct declarations remains shared between vendor and platform.
+Clause 1.03 asks engineers to approve software only with "a well-founded belief it is safe", and clause 1.04 requires disclosing "potential danger to the user". A required field turns both into a system rule rather than a matter of vendor goodwill. As Section 4.2 shows, both Kantian and rule-utilitarian reasoning reject the current design; this redesign is the safeguard both theories call for.
+
+## Trade-offs and limits
+
+Vendors may over-declare, ticking every allergen to avoid liability, which would make the field meaningless. Separating "contains" from "may contain" reduces this risk but does not remove it. A user-side allergen filter like Karma's would require users to share health data, which ReMeal's Privacy Policy (section 1D) says it may use to "defend legal claims"; filtering should therefore run on the device only. The design also covers only what vendors know. It cannot guarantee accuracy, so responsibility for correct declarations remains shared between vendor and platform.
