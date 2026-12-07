@@ -29,7 +29,33 @@ knowable even when the exact items are not and the Second one is the "Surprise M
 
 Proposed design
 Listings cannot be published until the allergen fields are complete. The categories mirror those Malaysia's Ministry of Health already requires on food labels, and "may contain" mirrors its cross contamination statements. For mystery bags the vendor should show every allergen the bag could contain. An empty list is only accepted with an explicit "allergen-free" confirmation so a blank field can never mean "unknown". Declared allergens appear on the listing at checkout and on the printed receipt, and substitutions that would add an allergen trigger a refund instead.
-*Figure : Allergen listing schema — see [figure/issue1_allergen_schema.json](../figure/issue1_allergen_schema.json).*
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReMealListing",
+  "type": "object",
+  "required": ["listing_type", "contains", "may_contain", "allergen_free_confirmed", "consume_by", "storage", "substitution_rule"],
+  "properties": {
+    "listing_type": { "enum": ["regular_item", "mystery_bag"] },
+    "contains": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["cereals_with_gluten", "nuts_peanut_soy", "fish_and_shellfish", "milk", "egg"] }
+    },
+    "may_contain": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["cereals_with_gluten", "nuts_peanut_soy", "fish_and_shellfish", "milk", "egg"] }
+    },
+    "allergen_free_confirmed": { "type": "boolean" },
+    "consume_by": { "type": "string", "format": "date" },
+    "storage": { "enum": ["ambient", "chilled", "frozen"] },
+    "substitution_rule": { "enum": ["same_or_fewer_allergens_only", "refund_instead"] }
+  },
+  "if": { "properties": { "contains": { "maxItems": 0 }, "may_contain": { "maxItems": 0 } } },
+  "then": { "properties": { "allergen_free_confirmed": { "const": true } } }
+}
+```
 
 Ethical justification
 Clause 1.03 asks engineers to approve software only with "a well-founded belief it is safe" and clause 1.04 requires disclosing "potential danger to the user". A required field turns both into a system rule rather than a matter of vendor goodwill. As Section 4.2 shows both Kantian and rule utilitarian reasoning reject the current design; this redesign is the safeguard both theories call for.
