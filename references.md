@@ -32,6 +32,8 @@ Nissenbaum, H. (2010) *Privacy in Context: Technology, Policy, and the Integrity
 
 ReMeal Sdn. Bhd. (2025) *Terms and Conditions & Privacy Policy*. Available at: https://remeal.app (Accessed: 30 November 2026).
 
+SWCorp Malaysia (2025) *Solid Waste Management and Public Cleansing Corporation: National Edible Food Waste Data (2024–2025)*. Putrajaya: Ministry of Housing and Local Government (KPKT).
+
 Too Good To Go (2024) *Terms and Conditions*. Available at: https://www.toogoodtogo.com/en-gb/legal/terms-and-conditions-using-the-app (Accessed: 30 November 2026).
 
 Vicentini, M.S., Freiria, C.N., Estigarribia, M.N., Cardoso, G.B., Vargas, F.M., Stedefeldt, E., Zanin, L.M., Medeiros, C.O., Ginani, V.C., Rolim, P.M., Rocha, T.E.S., Ferris, I.M., Soon-Sinclair, J.M., Winnall, L.M. and da Cunha, D.T. (2026) ‘Food hypersensitivity communication across physical and online foodservice menus in Brazil: Fragmented regulation and consumer experiences in a mixed-methods study’, *Food Control*, 193, 112628. doi:10.1016/j.foodcont.2026.112628.

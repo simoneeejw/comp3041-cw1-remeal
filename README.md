@@ -5,7 +5,7 @@
 **Submission Deadline:** 10 December 2026 (Weight: 70%)  
 **Target Word Count:** 3,000–4,000 words (body text only; excludes tables, figures, references, and appendices)
 
-> **Full Part 2 Report:** Read the complete consolidated report in [**`REPORT.md`**](REPORT.md) (3,876 body words, excluding title block, tables, figures, references, and appendices).  
+> **Full Part 2 Report:** Read the complete consolidated report in [**`REPORT.md`**](REPORT.md) (3,882 body words, excluding title block, tables, figures, references, and appendices).  
 > **Part 1 Archive:** Our submitted Part 1 proposal is archived in [`proposal.md`](proposal.md).
 
 ---

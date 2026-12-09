@@ -6,6 +6,19 @@
 
 **Evidence.** Terms clause 5.3 states that ReMeal *"is not obligated to provide ingredient information or allergen information"*. To test this first-hand, we ordered a RM 36 Pastries Mystery Bag from Hogan Bakery (Cheras Leisure Mall) via Grab Express delivery (`evidence/m1_field_audit/field_audit_photos.md`). The listing named possible items but disclosed no allergens. When we queried nuts, dairy, and egg via Notes to Seller and in-app chat, the store phoned within 10 minutes to confirm all three allergens and offer item choices, whereas ReMeal support replied only after 39 minutes. The bag arrived stapled shut—preventing inspection before the rider left—containing a chocolate Swiss roll labelled with an expiry date and storage guidance but no ingredient or allergen list, while the exterior receipt displayed the buyer's full name, email, and phone number. Checkout also defaulted to *"Replace with alternative if available"*, enabling substitutions that could introduce undeclared allergens.
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../figure/fig-2.2.1.jpg" alt="Figure 3.1a" height="360"><br>
+      <sub><b>Figure 3.1a</b> — Mystery-bag store listing with no allergen or preparation-time fields.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../figure/fig-2.2.2.jpg" alt="Figure 3.1b" height="360"><br>
+      <sub><b>Figure 3.1b</b> — Terms Section 5.3 disclaiming any obligation to provide allergen information.</sub>
+    </td>
+  </tr>
+</table>
+
 **Reasoning.** Leaving allergen disclosure to ad-hoc vendor free text and manual phone calls fails Clauses 1.03 and 1.04 because safety depends on individual merchant goodwill rather than software safeguards. To remediate this, we designed a mandatory JSON Schema (`figure/figure_issue1_allergen_schema.json`) aligned with Malaysia's Ministry of Health allergen categories (`contains`, `may_contain`, `allergen_free_confirmed`, `consume_by`, `storage`, and `substitution_rule`). Listings cannot publish until completed; empty allergen lists require explicit `allergen_free_confirmed: true` so blank fields never mean "unknown"; and substitutions that introduce new allergens trigger a refund instead.
 
 **Counterpoint.** ReMeal may argue that uncertain contents are inherent to the mystery-bag business model and that strict fields deter vendors or encourage blanket "tick-everything" over-declaration. Two findings rebut this: Hogan Bakery knew all three allergens within minutes (proving the *set* of possible allergens is knowable even when exact items vary), and our competitor benchmark (`evidence/m1_field_audit/competitor_benchmark.md`) shows Karma enforces mandatory vendor allergen fields commercially (Karmalicious AB, n.d.) while Too Good To Go (2024) requires allergen disclosure before pickup confirmation. Research on online food platforms similarly shows that shifting safety burdens solely onto vendors encourages cost-cutting rather than compliance (Dai and Wu, 2023). Moreover, listings like *"Surprise Me Cake"* are marketed *"as a fun gift"*, meaning recipients never view the listing. To protect health data under Privacy Policy §1D, user allergen filtering should run on-device only.
@@ -19,6 +32,29 @@
 **Claim.** ReMeal triggers third-party analytics, crash-reporting, and code-push SDKs automatically on launch without user consent, maintains a public Google Play Data Safety label stating *"Data isn't encrypted"*, and relies on a Privacy Policy reference rather than explicit authorisation. This **partly meets Clause 3.12** and **breaks Clause 3.13** of the SE Code.
 
 **Evidence.** Following Part 1 feedback questioning the ethics of unauthorized APK decompilation, our Part 2 investigation relied strictly on public disclosures and non-invasive passive logging (`evidence/m2_network_logs/PCAPdroid_29_11_22_45_27.csv`, 29 November 2026, 3 minutes 5 seconds, non-root VPN mode without TLS decryption). Across 272 app flows (`evidence/m2_network_logs/network_audit.md`, Table 3.2-1), ReMeal contacted `remeal.app`, `m.stripe.com`, `firebaseinstallations.googleapis.com`, `o4507535333720064.ingest.de.sentry.io` (Germany), and `api.shorebird.dev` exclusively over port 443 (HTTPS/TLS), with zero plaintext HTTP flows observed. Yet ReMeal's public Google Play Data Safety page still declares *"Data isn't encrypted"* and lists *"Device or other IDs"* as shared with third parties (`figure/fig-2.3.5.jpg`), while Privacy Policy §3C permits sharing personal data with *"credit bureaus"*, *"advertising and marketing partners"*, and *"data analytics providers"* (`figure/fig-2.3.6.jpg`). At login, no separate opt-in consent prompt appeared.
+
+**Table 3.2-1: Passive PCAPdroid endpoint summary (272 app flows, 29 November 2026)**
+
+| Destination Host | Flows | Protocol / Port | Observed Startup Behaviour |
+| :--- | :---: | :--- | :--- |
+| `remeal.app` | 267 | HTTPS / TLS (443) | First-party backend API (encrypted) |
+| `m.stripe.com` | 2 | HTTPS (443) | Stripe payment SDK contacted prior to checkout |
+| `firebaseinstallations.googleapis.com` | 1 | HTTPS (443) | Firebase Installation ID initialized automatically without consent |
+| `o4507535333720064.ingest.de.sentry.io` | 1 | HTTPS (443) | Sentry telemetry sent to Germany at launch without consent |
+| `api.shorebird.dev` | 1 | HTTPS (443) | Shorebird Flutter OTA code-push queried at startup |
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../figure/fig-2.3.5.jpg" alt="Figure 3.2a" height="360"><br>
+      <sub><b>Figure 3.2a</b> — Public Google Play Data Safety page declaring "Data isn't encrypted".</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../figure/fig-2.3.6.jpg" alt="Figure 3.2b" height="360"><br>
+      <sub><b>Figure 3.2b</b> — Privacy Policy Section 3C permitting sharing with advertisers and credit bureaus.</sub>
+    </td>
+  </tr>
+</table>
 
 **Reasoning.** Although live traffic used TLS, publishing a contradictory *"Data isn't encrypted"* disclosure while auto-initializing Firebase and Sentry at startup fails to demonstrate robust, verifiable transport and privacy protection under **Clause 3.12** (*"respect the privacy of those who will be affected"*). More critically, **Clause 3.13** requires engineers to use personal data *"only in ways properly authorized"*, echoing weak consent patterns documented in Southeast Asian food-delivery apps (Blancaflor et al., 2024). Under Nissenbaum's (2010) contextual integrity framework (`evidence/m2_network_logs/network_audit.md`, Table 3.2-2), transmitting contact and payment data to `remeal.app` and Stripe fits food-ordering norms, whereas routing device telemetry and personal data to advertising partners or credit bureaus without granular choice violates contextual norms. This aligns with Malaysia's PDPA 2010 Notice and Choice (s.7) and Disclosure (s.8) principles (Malaysia, 2010) and the PDPA (Amendment) Act 2024 (Malaysia, 2024), which extends the Security Principle to data processors and raises penalties to RM 1,000,000 or three years' imprisonment (an engineering-ethics reading, not legal advice).
 

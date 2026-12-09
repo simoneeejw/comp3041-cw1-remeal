@@ -21,7 +21,7 @@
 | `api.shorebird.dev` | 1 | HTTPS (443) | 1,193 | 6,232 | Shorebird Flutter over-the-air (OTA) code-push service queried at startup. |
 
 * **Protocol Breakdown (272 App Flows):** HTTPS: 139 | TLS: 110 | TCP (Port 443): 23 | Cleartext HTTP (Port 80): 0.
-* **Key Takeaway:** While live endpoints operated over port 443 during testing, retaining `android:usesCleartextTraffic="true"` in `AndroidManifest.xml` (Figure 2.3.1) leaves an unnecessary platform-level security exposure.
+* **Key Takeaway:** While all 272 live app flows operated over port 443 (HTTPS/TLS) during passive testing, ReMeal's public Google Play Data Safety page still declares *"Data isn't encrypted"*, creating a transparency contradiction that should be resolved via an explicit `network_security_config.xml` (`cleartextTrafficPermitted="false"`) and an updated Play Store disclosure. *(Methodological note: following Part 1 feedback on unauthorized APK decompilation, Part 2 relies strictly on this passive on-device capture and public disclosures rather than binary inspection.)*
 
 ## C. Table 3.2-2: Contextual Integrity Evaluation (Nissenbaum, 2010)
 
@@ -42,19 +42,19 @@
 | :--- | :--- | :--- | :--- |
 | **Notice and Choice Principle** (PDPA 2010, s.7) | Inform data subjects of collected data, purposes, third-party recipient classes, and available choices | Privacy Policy 3C lists third-party recipients, but login provides no opt-in toggles or granular consent prompt | Notice is partially provided via policy text, but meaningful user choice is absent |
 | **Disclosure Principle** (PDPA 2010, s.8) | Prohibit disclosure of personal data for purposes beyond those notified without user consent | Policy 3C authorizes sharing with advertisers and credit bureaus; Firebase/Sentry fire automatically on launch | Relying on assumed consent from app usage undermines valid authorization |
-| **Security Principle** (PDPA 2010, s.9) | Take practical technical steps to protect personal data from loss, misuse, or unauthorized access | Manifest permits cleartext (`usesCleartextTraffic="true"`), Play Data Safety declares *"Data isn't encrypted"*, yet capture shows TLS | Operational TLS is undermined by permissive manifest settings and contradictory disclosures |
+| **Security Principle** (PDPA 2010, s.9) | Take practical technical steps to protect personal data from loss, misuse, or unauthorized access | Play Data Safety declares *"Data isn't encrypted"*, contradicting passive capture showing TLS on port 443 | Operational TLS is undermined by contradictory public disclosures and absent explicit TLS enforcement |
 | **PDPA Amendment Act 2024** (Act A1727) | Extends Security Principle directly to data processors, introduces mandatory breach notification and DPO duties, and raises penalties up to RM1,000,000 / 3 years | Third-party SDKs (Firebase, Sentry) process telemetry and device metadata across borders (e.g., Germany) | Requires strict processor governance, PII scrubbing, and explicit consent gating |
 
 ## E. Table 3.2-4: Before-and-After Security & Privacy Redesign
 
 | System Component / Endpoint | Current Implementation (Observed / Declared) | Redesigned Specification |
 | :--- | :--- | :--- |
-| Manifest Transport Policy | `android:usesCleartextTraffic="true"` enabled globally | Remove attribute; enforce `cleartextTrafficPermitted="false"` via `network_security_config.xml` |
-| `remeal.app` | TLS observed in capture, but HTTP fallback permitted by manifest | Block all cleartext HTTP at OS level; restrict API client to HTTPS endpoints |
+| Transport Policy Configuration | Public Play Store Data Safety declares *"Data isn't encrypted"* | Enforce `cleartextTrafficPermitted="false"` explicitly via `network_security_config.xml` and sync Play Store label |
+| `remeal.app` | TLS observed in passive capture, but public disclosure contradicts encryption status | Block all cleartext HTTP at OS level; restrict API client to HTTPS endpoints |
 | `m.stripe.com` | Contacted early during app session over TLS | Defer SDK initialization until user enters checkout flow |
 | `firebaseinstallations.googleapis.com` | Auto-initialized at app launch without consent | Disable `firebase_analytics_collection_enabled` by default; activate only upon opt-in |
 | `o4507535333720064.ingest.de.sentry.io` | Auto-initialized at app launch; routes telemetry to Germany | Disable `io.sentry.auto-init`; enable only after opt-in with PII fields stripped |
-| `AD_ID` Permission | Declared in manifest (`ACCESS_ADSERVICES_AD_ID`) | Strip permission by default; request only if user opts into personalised ads |
+| Advertising ID (`AD_ID`) | Google Play Data Safety discloses *"Device or other IDs"* shared with third parties | Disable ad-ID collection by default; request only if user opts into personalised ads |
 | `api.shorebird.dev` | Queried at startup for Flutter OTA patches | Maintain HTTPS-only transport and disclose OTA patch policy in release notes |
 | Privacy Policy Section 3C | Authorizes sharing with credit bureaus and marketing partners | Remove credit-bureau sharing clause; gate marketing partners behind opt-in dashboard |
 | Google Play Data Safety Label | Declares *"Data isn't encrypted"* | Update Play Console declaration to reflect enforced TLS encryption after patch deployment |
