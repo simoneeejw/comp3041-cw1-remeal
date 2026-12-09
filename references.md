@@ -2,8 +2,6 @@
 
 ACM/IEEE-CS Joint Task Force on Software Engineering Ethics and Professional Practices (1999) *Software Engineering Code of Ethics and Professional Practice (Version 5.2)*. Available at: https://www.acm.org/code-of-ethics (Accessed: 30 November 2026).
 
-Agre, P.E. (1994) ‘Surveillance and capture: Two models of privacy’, *The Information Society*, 10(2), pp. 101–127.
-
 Android Developers (n.d.) *Network security configuration*. Available at: https://developer.android.com/privacy-and-security/security-config (Accessed: 2 December 2026).
 
 Birsch, D. (2004) ‘Moral responsibility for harm caused by computer system failures’, *Ethics and Information Technology*, 6(4), pp. 233–245.
@@ -36,10 +34,6 @@ ReMeal Sdn. Bhd. (2025) *Terms and Conditions & Privacy Policy*. Available at: h
 
 Too Good To Go (2024) *Terms and Conditions*. Available at: https://www.toogoodtogo.com/en-gb/legal/terms-and-conditions-using-the-app (Accessed: 30 November 2026).
 
-Too Good To Go (n.d.) *Morrisons Supermarket – Catton (Groceries Surprise Bag)* listing. Available at: https://www.toogoodtogo.com/en-gb/find/norwich/morrisonssupermarket/groceries/groceriessurprisebag-52959 (Accessed: 30 November 2026).
-
 Vicentini, M.S., Freiria, C.N., Estigarribia, M.N., Cardoso, G.B., Vargas, F.M., Stedefeldt, E., Zanin, L.M., Medeiros, C.O., Ginani, V.C., Rolim, P.M., Rocha, T.E.S., Ferris, I.M., Soon-Sinclair, J.M., Winnall, L.M. and da Cunha, D.T. (2026) ‘Food hypersensitivity communication across physical and online foodservice menus in Brazil: Fragmented regulation and consumer experiences in a mixed-methods study’, *Food Control*, 193, 112628. doi:10.1016/j.foodcont.2026.112628.
-
-Woodcock, J. (2020) ‘The algorithmic panopticon at Deliveroo: Measurement, precarity, and the illusion of control’, *ephemera: theory & politics in organization*, 20(3), pp. 67–95.
 
 Zhao, Z. and Li, S. (2025) ‘The impacts of data privacy regulations on food-delivery platforms’, *Transportation Research Part C: Emerging Technologies*, 181, 105364. doi:10.1016/j.trc.2025.105364.
